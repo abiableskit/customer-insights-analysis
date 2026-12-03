@@ -15,11 +15,13 @@ TABLES = ("customers", "orders", "ab_test_sessions")
 
 def connect(data_dir: Path = DATA_DIR) -> duckdb.DuckDBPyConnection:
     """Return a DuckDB connection with one table per CSV file."""
+    # An in-memory database: nothing to install, and every run starts clean from the CSV files.
     con = duckdb.connect()
     for table in TABLES:
         path = Path(data_dir) / f"{table}.csv"
         if not path.exists():
             raise FileNotFoundError(f"{path} not found. Run `python -m analysis.generate` first.")
+        # I escape quotes in the path so a folder name with an apostrophe can't break the SQL.
         literal = str(path).replace("'", "''")
         con.execute(f"CREATE TABLE {table} AS SELECT * FROM read_csv_auto('{literal}', header = true)")
     return con

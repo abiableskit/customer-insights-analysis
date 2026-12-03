@@ -1,6 +1,6 @@
 """Generate the dataset for the Lumen Home case study.
 
-Lumen Home is a fictional online homewares store. The data is synthetic but
+I simulated this shop because real customer data is private. Lumen Home is a fictional online homewares store. The data is synthetic but
 shaped like real e-commerce data: growth with holiday peaks, acquisition
 channels that differ in customer quality, discounts, refunds, and an A/B test
 on free shipping. A fixed seed makes every run produce identical files.
@@ -17,12 +17,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+# Fixed seed: anyone who runs this gets exactly my data, so my numbers can be checked.
 SEED = 42
 START = date(2024, 1, 1)
 END = date(2025, 12, 31)
 N_CUSTOMERS = 9_000
 
 # channel: (share of new customers, chance of a repeat purchase, basket size multiplier)
+# I gave channels different repeat rates so the channel analysis has a real difference to find.
 CHANNELS = {
     "organic": (0.30, 0.50, 1.00),
     "paid_search": (0.25, 0.40, 0.95),
