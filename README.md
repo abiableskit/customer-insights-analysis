@@ -1,4 +1,4 @@
-# 🛋️ Lumen Home: Customer & Marketing Analysis
+# Lumen Home: Customer & Marketing Analysis
 
 An end-to-end **data analyst case study**: SQL analysis, customer segmentation, cohort retention and an A/B test, ending in business recommendations.
 
@@ -6,7 +6,7 @@ An end-to-end **data analyst case study**: SQL analysis, customer segmentation, 
 
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-FFF000) ![Python](https://img.shields.io/badge/python-pandas%20·%20SciPy-blue) ![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626)
 
-📓 **[Read the full analysis notebook →](notebooks/customer_analysis.ipynb)**
+**[Read the full analysis notebook →](notebooks/customer_analysis.ipynb)**
 
 ---
 
